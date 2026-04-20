@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonfiglioli – Power Transmission Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#e2001a;
+  --dark:#1a1a1a;
+  --mid:#444;
+  --gray:#666;
+  --lgray:#f4f4f4;
+  --border:#e0e0e0;
+  --white:#fff;
+}
+body{font-family:'Open Sans',Arial,sans-serif;color:var(--mid);background:#fff;font-size:15px}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.zh *{font-family:'Noto Sans SC','Open Sans',sans-serif}
+
+/* ── TOP BAR ── */
+.top-bar{background:#111;color:#ccc;font-size:12px;display:flex;justify-content:flex-end;align-items:center;padding:6px 40px;gap:20px}
+.top-bar a{color:#ccc;transition:.2s}
+.top-bar a:hover{color:#fff}
+.lang-switcher{display:flex;gap:0;border:1px solid #444;border-radius:3px;overflow:hidden}
+.lang-btn{background:none;border:none;color:#ccc;padding:4px 10px;cursor:pointer;font-size:12px;font-family:inherit;transition:.2s;border-right:1px solid #444}
+.lang-btn:last-child{border-right:none}
+.lang-btn.active,.lang-btn:hover{background:var(--red);color:#fff}
+
+/* ── HEADER / NAV ── */
+header{position:sticky;top:0;z-index:1000;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.nav-wrap{display:flex;align-items:center;padding:0 40px;height:64px;gap:0}
+.logo{display:flex;align-items:center;gap:10px;margin-right:40px;flex-shrink:0}
+.logo-icon{width:44px;height:44px;background:var(--red);display:flex;align-items:center;justify-content:center;border-radius:2px}
+.logo-icon svg{width:28px;height:28px;fill:#fff}
+.logo-text{font-size:22px;font-weight:700;letter-spacing:1px;color:var(--dark);text-transform:uppercase}
+.logo-text span{color:var(--red)}
+nav{display:flex;align-items:stretch;height:64px;flex:1}
+.nav-item{position:relative;display:flex;align-items:center}
+.nav-link{padding:0 18px;height:64px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--dark);text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;border-bottom:3px solid transparent;transition:.2s;cursor:pointer}
+.nav-link:hover,.nav-item.active .nav-link{color:var(--red);border-bottom-color:var(--red)}
+.nav-link .arrow{font-size:9px;margin-left:5px;transition:.2s}
+.nav-item:hover .arrow{transform:rotate(180deg)}
+.dropdown{display:none;position:absolute;top:64px;left:0;background:#fff;min-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.15);border-top:3px solid var(--red);z-index:999;padding:10px 0}
+.nav-item:hover .dropdown{display:block}
+.dropdown a{display:block;padding:10px 22px;font-size:13px;color:var(--gray);transition:.2s;border-left:3px solid transparent}
+.dropdown a:hover{color:var(--red);background:var(--lgray);border-left-color:var(--red)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-actions .btn-search{background:none;border:none;cursor:pointer;padding:6px;color:var(--gray);font-size:18px;transition:.2s}
+.nav-actions .btn-search:hover{color:var(--red)}
+.btn-shop{background:var(--red);color:#fff!important;padding:8px 20px;border-radius:2px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:.2s}
+.btn-shop:hover{background:#b5000f}
+
+/* ── HERO SLIDER ── */
+.hero{position:relative;height:540px;overflow:hidden;background:#1a1a1a}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;display:flex;align-items:center}
+.slide.active{opacity:1}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.2) 60%,transparent 100%)}
+.slide-content{position:relative;z-index:2;padding:0 80px;max-width:650px}
+.slide-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--red);margin-bottom:14px}
+.slide-title{font-size:40px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:18px}
+.slide-sub{font-size:16px;color:rgba(255,255,255,.8);margin-bottom:28px;line-height:1.6}
+.btn-discover{display:inline-block;padding:12px 30px;border:2px solid #fff;color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;transition:.25s}
+.btn-discover:hover{background:#fff;color:var(--dark)}
+.hero-controls{position:absolute;bottom:26px;left:80px;display:flex;gap:10px;z-index:3}
+.hero-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);border:none;cursor:pointer;transition:.2s;padding:0}
+.hero-dot.active{background:#fff;transform:scale(1.2)}
+.hero-arrows{position:absolute;right:40px;bottom:20px;display:flex;gap:8px;z-index:3}
+.hero-arrows button{width:40px;height:40px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:18px;cursor:pointer;transition:.2s;border-radius:2px}
+.hero-arrows button:hover{background:var(--red);border-color:var(--red)}
+
+/* Slide backgrounds — real site images */
+.slide:nth-child(1) .slide-bg{background-image:url('https://www.bonfiglioli.com/italy/news/news2025/56305/image-thumb__56305__slider-desktop/CT-bonfiglioli-slider-desk_V01.jpg')}
+.slide:nth-child(2) .slide-bg{background-image:url('https://www.bonfiglioli.com/_default_upload_bucket/48981/image-thumb__48981__slider-desktop/E-Mob_Banner1900x600.jpg')}
+.slide:nth-child(3) .slide-bg{background-image:url('https://www.bonfiglioli.com/common/48933/image-thumb__48933__slider-desktop/banner-desktop_recycling_1900x600px-2.jpg')}
+
+/* ── SECTION COMMON ── */
+section{padding:64px 0}
+.section-inner{max-width:1260px;margin:0 auto;padding:0 40px}
+.section-header{margin-bottom:40px}
+.section-header h2{font-size:28px;font-weight:700;color:var(--dark);position:relative;padding-bottom:14px}
+.section-header h2::after{content:'';position:absolute;bottom:0;left:0;width:48px;height:3px;background:var(--red)}
+.section-header p{margin-top:12px;color:var(--gray);font-size:15px;max-width:600px}
+
+/* ── EVENTS ── */
+.events-section{background:var(--lgray)}
+.events-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.event-card{background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);transition:.25s;border-left:4px solid var(--red)}
+.event-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.event-body{padding:20px}
+.event-date{font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.event-name{font-size:16px;font-weight:700;color:var(--dark);margin-bottom:6px}
+.event-loc{font-size:13px;color:var(--gray)}
+.event-link{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px}
+.event-link:hover{text-decoration:underline}
+
+/* ── MARKETS ── */
+.markets-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.market-item{position:relative;overflow:hidden;aspect-ratio:1.3;cursor:pointer}
+.market-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:.4s;filter:brightness(.7)}
+.market-item:hover .market-bg{filter:brightness(.9);transform:scale(1.04)}
+.market-label{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px;background:linear-gradient(0deg,rgba(0,0,0,.6) 0%,transparent 60%)}
+.market-label span{color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.market-item::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--red);transition:.3s}
+.market-item:hover::after{width:100%}
+
+/* Market images — real site photos */
+.m1{background-image:url('https://www.bonfiglioli.com/international/images/sectors/316/image-thumb__316__sector-card/Agriculture.jpg')}
+.m2{background-image:url('https://www.bonfiglioli.com/_default_upload_bucket/51782/image-thumb__51782__sector-card/biogas.jpg')}
+.m3{background-image:url('https://www.bonfiglioli.com/international/images/sectors/310/image-thumb__310__sector-card/Construction.jpg')}
+.m4{background-image:url('https://www.bonfiglioli.com/41783/image-thumb__41783__sector-card/main_small.jpg')}
+.m5{background-image:url('https://www.bonfiglioli.com/788/image-thumb__788__sector-card/Food-%26-beverage-Sector.jpg')}
+.m6{background-image:url('https://www.bonfiglioli.com/794/image-thumb__794__sector-card/Intralogistics.jpg')}
+.m7{background-image:url('https://www.bonfiglioli.com/800/image-thumb__800__sector-card/Logistics.jpg')}
+.m8{background-image:url('https://www.bonfiglioli.com/806/image-thumb__806__sector-card/Marine-%26-offshore.jpg')}
+.m9{background-image:url('https://www.bonfiglioli.com/_default_upload_bucket/51190/image-thumb__51190__sector-card/shutterstock_1685155366.jpg')}
+.m10{background-image:url('https://www.bonfiglioli.com/810/image-thumb__810__sector-card/Mining.jpg')}
+.m11{background-image:url('https://www.bonfiglioli.com/international/images/sectors/314/image-thumb__314__sector-card/Packaging.jpg')}
+.m12{background-image:url('https://www.bonfiglioli.com/37991/image-thumb__37991__sector-card/recygling.jpg')}
+.m13{background-image:url('https://www.bonfiglioli.com/12033/image-thumb__12033__sector-card/Textile.jpg')}
+.m14{background-image:url('https://www.bonfiglioli.com/international/images/sectors/56310/image-thumb__56310__sector-card/Wastewater-Treatment.jpg')}
+.m15{background-image:url('https://www.bonfiglioli.com/international/images/sectors/317/image-thumb__317__sector-card/Wind.jpg')}
+.m16{background-image:url('https://www.bonfiglioli.com/_default_upload_bucket/51781/image-thumb__51781__sector-card/woodworking.jpg')}
+
+/* ── STATS ── */
+.stats-section{background:var(--dark);color:#fff}
+.stats-section .section-header h2{color:#fff}
+.stats-section .section-header h2::after{background:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;text-align:center}
+.stat-number{font-size:52px;font-weight:700;color:var(--red);line-height:1}
+.stat-plus{font-size:32px;font-weight:700;color:var(--red)}
+.stat-label{font-size:13px;color:rgba(255,255,255,.7);margin-top:10px;text-transform:uppercase;letter-spacing:.5px;line-height:1.4}
+
+/* ── NEWS ── */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.news-card{border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);transition:.25s}
+.news-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.news-img{height:180px;display:block;background-size:cover;background-position:center}
+.n1{background-image:url('https://www.bonfiglioli.com/_default_upload_bucket/56931/image-thumb__56931__card-default/shutterstock_2374443509_2@2x.jpg');background-size:cover;background-position:center}
+.n2{background-image:url('https://www.bonfiglioli.com/_default_upload_bucket/56768/image-thumb__56768__card-default/shutterstock_2489042161@2x.jpg');background-size:cover;background-position:center}
+.n3{background-image:url('https://www.bonfiglioli.com/_default_upload_bucket/56929/image-thumb__56929__card-default/shutterstock_1494989117_2@2x.jpg');background-size:cover;background-position:center}
+.news-body{padding:20px;background:#fff}
+.news-date{font-size:12px;color:var(--red);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.news-title{font-size:16px;font-weight:700;color:var(--dark);line-height:1.4;margin-bottom:8px}
+.news-excerpt{font-size:13px;color:var(--gray);line-height:1.6}
+.news-more{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px}
+.news-more:hover{text-decoration:underline}
+
+/* ── PEOPLE BANNER ── */
+.people-section{position:relative;min-height:340px;overflow:hidden;display:flex;align-items:center}
+.people-bg{position:absolute;inset:0;background-image:url('https://www.bonfiglioli.com/bg-section-careers_updated_1.jpg');background-size:cover;background-position:center}
+.people-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.people-content{position:relative;z-index:2;padding:60px 80px;color:#fff;max-width:700px}
+.people-content h2{font-size:36px;font-weight:700;margin-bottom:16px}
+.people-content p{font-size:17px;color:rgba(255,255,255,.85);line-height:1.7;margin-bottom:26px}
+.btn-white{display:inline-block;padding:11px 28px;border:2px solid #fff;color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;transition:.25s}
+.btn-white:hover{background:#fff;color:var(--dark)}
+
+/* ── PRODUCTS ── */
+.products-section{background:var(--lgray)}
+.products-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.product-card{background:#fff;border-radius:3px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.07);transition:.25s;text-align:center}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.product-img{height:140px;display:block;background-size:cover!important;background-position:center!important;background-color:var(--lgray)}
+.product-body{padding:14px}
+.product-name{font-size:13px;font-weight:700;color:var(--dark);line-height:1.4}
+
+/* ── FOOTER ── */
+footer{background:#111;color:#aaa;padding-top:56px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;max-width:1260px;margin:0 auto;padding:0 40px 48px}
+.footer-brand .logo-text{color:#fff;font-size:20px}
+.footer-brand .logo-text span{color:var(--red)}
+.footer-brand p{margin-top:16px;font-size:13px;line-height:1.7;color:#888}
+.footer-brand address{font-style:normal;font-size:12px;color:#777;margin-top:12px;line-height:1.8}
+.footer-col h4{color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid #2a2a2a}
+.footer-col a{display:block;color:#888;font-size:13px;margin-bottom:9px;transition:.2s}
+.footer-col a:hover{color:#fff;padding-left:4px}
+.footer-social{display:flex;gap:10px;margin-top:20px}
+.social-btn{width:36px;height:36px;border-radius:50%;background:#2a2a2a;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px;transition:.2s;font-weight:700}
+.social-btn:hover{background:var(--red);color:#fff}
+.footer-bottom{border-top:1px solid #2a2a2a;padding:18px 40px;max-width:1260px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#555}
+.footer-bottom a{color:#555;transition:.2s}
+.footer-bottom a:hover{color:#aaa}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .markets-grid{grid-template-columns:repeat(4,1fr)}
+  .stats-grid{grid-template-columns:repeat(3,1fr);gap:24px}
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  .nav-wrap{padding:0 20px}
+  .nav-link{padding:0 10px;font-size:11px}
+  .markets-grid{grid-template-columns:repeat(2,1fr)}
+  .events-grid,.news-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:30px}
+  .slide-content{padding:0 30px}
+  .slide-title{font-size:26px}
+  .people-content{padding:40px 30px}
+}
+@media(max-width:480px){
+  .markets-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .logo-text{font-size:16px}
+  .nav-link span.link-text{display:none}
+  .footer-top{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="#" data-i18n="contact">Contact Us</a>
+  <a href="#" data-i18n="region">International ▾</a>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('zh')">中文</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </div>
+      <span class="logo-text">Bonfiglio<span>li</span></span>
+    </a>
+    <nav>
+      <div class="nav-item">
+        <a class="nav-link" href="#markets"><span class="link-text" data-i18n="nav_markets">Markets &amp; Applications</span><span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#" data-i18n="m_agri">Agriculture &amp; Forestry</a>
+          <a href="#" data-i18n="m_biogas">Biogas</a>
+          <a href="#" data-i18n="m_const">Construction</a>
+          <a href="#" data-i18n="m_emob">E-mobility</a>
+          <a href="#" data-i18n="m_food">Food &amp; Beverage</a>
+          <a href="#" data-i18n="m_intra">Intralogistics</a>
+          <a href="#" data-i18n="m_log">Logistics</a>
+          <a href="#" data-i18n="m_marine">Marine &amp; Offshore</a>
+          <a href="#" data-i18n="m_metal">Metalworking</a>
+          <a href="#" data-i18n="m_mining">Mining</a>
+          <a href="#" data-i18n="m_pack">Packaging</a>
+          <a href="#" data-i18n="m_recycle">Recycling</a>
+          <a href="#" data-i18n="m_textile">Textile</a>
+          <a href="#" data-i18n="m_waste">Wastewater Treatment</a>
+          <a href="#" data-i18n="m_wind">Wind</a>
+          <a href="#" data-i18n="m_wood">Woodworking</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="#products"><span class="link-text" data-i18n="nav_products">Products &amp; Solutions</span><span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#" data-i18n="p1">Industrial Gearmotors</a>
+          <a href="#" data-i18n="p2">Electric Motors</a>
+          <a href="#" data-i18n="p3">Travel Drives</a>
+          <a href="#" data-i18n="p4">Transit Mixer Drives</a>
+          <a href="#" data-i18n="p5">Heavy-Duty Geared Products</a>
+          <a href="#" data-i18n="p6">Inverters &amp; Servo Drives</a>
+          <a href="#" data-i18n="p7">Slew Drives</a>
+          <a href="#" data-i18n="p8">Precision Planetary Gearboxes</a>
+          <a href="#" data-i18n="p9">Winch Drives</a>
+          <a href="#" data-i18n="p10">Specific Geared Units</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="#company"><span class="link-text" data-i18n="nav_company">Company</span><span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#" data-i18n="c1">About Us</a>
+          <a href="#" data-i18n="c2">Excellence</a>
+          <a href="#" data-i18n="c3">Financial Highlights</a>
+          <a href="#" data-i18n="c4">News / Media / Events</a>
+          <a href="#" data-i18n="c5">Contacts</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="#people"><span class="link-text" data-i18n="nav_people">People</span></a>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" href="#sustainability"><span class="link-text" data-i18n="nav_sustain">Sustainability</span></a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-search" title="Search">🔍</button>
+      <a href="#" class="btn-shop" data-i18n="shop">Shop</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SLIDER -->
+<div class="hero" id="heroSlider">
+  <div class="slide active">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag" data-i18n="h1_tag">Certification</div>
+      <h1 class="slide-title" data-i18n="h1_title">Caterpillar Supplier Excellence Certification</h1>
+      <p class="slide-sub" data-i18n="h1_sub">Bonfiglioli achieves the highest standard of quality recognition from one of the world's leading manufacturers.</p>
+      <a href="#" class="btn-discover" data-i18n="discover">Discover More</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag" data-i18n="h2_tag">Innovation</div>
+      <h1 class="slide-title" data-i18n="h2_title">IoTwins — Connected Power Transmission</h1>
+      <p class="slide-sub" data-i18n="h2_sub">Real-time monitoring and predictive maintenance for maximum uptime and productivity across all your installations.</p>
+      <a href="#" class="btn-discover" data-i18n="discover">Discover More</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag" data-i18n="h3_tag">Sustainability</div>
+      <h1 class="slide-title" data-i18n="h3_title">Driving a Greener Future Together</h1>
+      <p class="slide-sub" data-i18n="h3_sub">Our commitment to sustainable engineering enables cleaner, more efficient solutions for every industry we serve.</p>
+      <a href="#" class="btn-discover" data-i18n="discover">Discover More</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg" style="background-image:url('https://www.bonfiglioli.com/italy/news/news2025/55342/image-thumb__55342__slider-desktop/ecovadis_2025-02-03.jpg')"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag" data-i18n="h4_tag">Award</div>
+      <h1 class="slide-title" data-i18n="h4_title">EcoVadis Sustainability Rating 2025</h1>
+      <p class="slide-sub" data-i18n="h4_sub">Recognised for outstanding environmental, social and ethical performance by one of the world's most trusted sustainability rating platforms.</p>
+      <a href="#" class="btn-discover" data-i18n="discover">Discover More</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg" style="background-image:url('https://www.bonfiglioli.com/_default_upload_bucket/56866/image-thumb__56866__slider-desktop/16gennaio-bonfiglioli_sliderweb.png')"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag" data-i18n="h5_tag">Innovation</div>
+      <h1 class="slide-title" data-i18n="h5_title">70 Years of Engineering Excellence</h1>
+      <p class="slide-sub" data-i18n="h5_sub">We have secured sales authorization for products from the Italian brand Bonfiglioli; for the time being, we may be the sole authorized distributor in the Central Asian region. Our team will be focusing on the commercial opportunities associated with this product. This product is utilized in a wide variety of mechanisms requiring speed reduction — such as mining machinery, hoisting and conveying equipment, and crushing and grinding machinery.</p>
+      <a href="#" class="btn-discover" data-i18n="discover">Discover More</a>
+    </div>
+  </div>
+  <div class="hero-controls">
+    <button class="hero-dot active" onclick="goSlide(0)"></button>
+    <button class="hero-dot" onclick="goSlide(1)"></button>
+    <button class="hero-dot" onclick="goSlide(2)"></button>
+    <button class="hero-dot" onclick="goSlide(3)"></button>
+    <button class="hero-dot" onclick="goSlide(4)"></button>
+  </div>
+  <div class="hero-arrows">
+    <button onclick="prevSlide()">&#8592;</button>
+    <button onclick="nextSlide()">&#8594;</button>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<section class="events-section" id="events">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 data-i18n="events_title">Next Events</h2>
+      <p data-i18n="events_sub">Meet us at the world's leading industry exhibitions and conferences.</p>
+    </div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-body">
+          <div class="event-date" data-i18n="e1_date">May 12–16, 2025</div>
+          <div class="event-name">IFAT 2025</div>
+          <div class="event-loc">📍 Munich, Germany</div>
+          <a href="#" class="event-link" data-i18n="learn_more">Learn More ›</a>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-body">
+          <div class="event-date" data-i18n="e2_date">May 20–22, 2025</div>
+          <div class="event-name">sps Italia 2025</div>
+          <div class="event-loc">📍 Parma, Italy</div>
+          <a href="#" class="event-link" data-i18n="learn_more">Learn More ›</a>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-body">
+          <div class="event-date" data-i18n="e3_date">Jun 3–5, 2025</div>
+          <div class="event-name">iVT Expo 2025</div>
+          <div class="event-loc">📍 Cologne, Germany</div>
+          <a href="#" class="event-link" data-i18n="learn_more">Learn More ›</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section id="markets">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 data-i18n="markets_title">Our Markets</h2>
+      <p data-i18n="markets_sub">Powering industries across the globe with reliable, innovative drive technology.</p>
+    </div>
+  </div>
+  <div class="markets-grid">
+    <div class="market-item"><div class="market-bg m1"></div><div class="market-label"><span data-i18n="m_agri">Agriculture &amp; Forestry</span></div></div>
+    <div class="market-item"><div class="market-bg m2"></div><div class="market-label"><span data-i18n="m_biogas">Biogas</span></div></div>
+    <div class="market-item"><div class="market-bg m3"></div><div class="market-label"><span data-i18n="m_const">Construction</span></div></div>
+    <div class="market-item"><div class="market-bg m4"></div><div class="market-label"><span data-i18n="m_emob">E-mobility</span></div></div>
+    <div class="market-item"><div class="market-bg m5"></div><div class="market-label"><span data-i18n="m_food">Food &amp; Beverage</span></div></div>
+    <div class="market-item"><div class="market-bg m6"></div><div class="market-label"><span data-i18n="m_intra">Intralogistics</span></div></div>
+    <div class="market-item"><div class="market-bg m7"></div><div class="market-label"><span data-i18n="m_log">Logistics</span></div></div>
+    <div class="market-item"><div class="market-bg m8"></div><div class="market-label"><span data-i18n="m_marine">Marine &amp; Offshore</span></div></div>
+    <div class="market-item"><div class="market-bg m9"></div><div class="market-label"><span data-i18n="m_metal">Metalworking</span></div></div>
+    <div class="market-item"><div class="market-bg m10"></div><div class="market-label"><span data-i18n="m_mining">Mining</span></div></div>
+    <div class="market-item"><div class="market-bg m11"></div><div class="market-label"><span data-i18n="m_pack">Packaging</span></div></div>
+    <div class="market-item"><div class="market-bg m12"></div><div class="market-label"><span data-i18n="m_recycle">Recycling</span></div></div>
+    <div class="market-item"><div class="market-bg m13"></div><div class="market-label"><span data-i18n="m_textile">Textile</span></div></div>
+    <div class="market-item"><div class="market-bg m14"></div><div class="market-label"><span data-i18n="m_waste">Wastewater Treatment</span></div></div>
+    <div class="market-item"><div class="market-bg m15"></div><div class="market-label"><span data-i18n="m_wind">Wind</span></div></div>
+    <div class="market-item"><div class="market-bg m16"></div><div class="market-label"><span data-i18n="m_wood">Woodworking</span></div></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 data-i18n="products_title">Products &amp; Solutions</h2>
+      <p data-i18n="products_sub">Comprehensive drive solutions engineered for performance, reliability, and efficiency.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/48061/image-thumb__48061__card-default/shutterstock_643398625_2_1@2x.jpg') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p1">Industrial Gearmotors</div></div></div>
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/56929/image-thumb__56929__card-default/shutterstock_1494989117_2@2x.jpg') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p2">Electric Motors</div></div></div>
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/43949/image-thumb__43949__card-default/shutterstock_367860161@2x.jpg') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p3">Travel Drives</div></div></div>
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/56768/image-thumb__56768__card-default/shutterstock_2489042161@2x.jpg') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p4">Transit Mixer Drives</div></div></div>
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/47017/image-thumb__47017__card-default/MicrosoftTeams-image%20%281%29_1@2x.png') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p5">Heavy-Duty Geared Products</div></div></div>
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/57298/image-thumb__57298__card-default/Post%20NEWS-SELCOM_CERTIFICAZIONE%20ECOVADIS@2x.png') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p6">Inverters &amp; Servo Drives</div></div></div>
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/56857/image-thumb__56857__card-default/16gennaio-bonfiglioli_2@2x.png') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p7">Slew Drives</div></div></div>
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/56864/image-thumb__56864__card-default/16gennaio-bonfiglioli-bannerweb@2x.png') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p8">Precision Planetary Gearboxes</div></div></div>
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/56931/image-thumb__56931__card-default/shutterstock_2374443509_2@2x.jpg') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p9">Winch Drives</div></div></div>
+      <div class="product-card"><div class="product-img" style="background:url('https://www.bonfiglioli.com/_default_upload_bucket/51190/image-thumb__51190__sector-card/shutterstock_1685155366.jpg') center/cover"></div><div class="product-body"><div class="product-name" data-i18n="p10">Specific Geared Units</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 data-i18n="stats_title">We Are a Global Company</h2>
+    </div>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-number">5000<span class="stat-plus">+</span></div>
+        <div class="stat-label" data-i18n="s1">Employees Worldwide</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">23</div>
+        <div class="stat-label" data-i18n="s2">Commercial Sites</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">17</div>
+        <div class="stat-label" data-i18n="s3">Production Sites</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">550<span class="stat-plus">+</span></div>
+        <div class="stat-label" data-i18n="s4">Distributors</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">80<span class="stat-plus">+</span></div>
+        <div class="stat-label" data-i18n="s5">Countries Served</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="company">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 data-i18n="news_title">Latest News</h2>
+      <p data-i18n="news_sub">Stay up to date with the latest developments, product launches, and company milestones.</p>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img n1"></div>
+        <div class="news-body">
+          <div class="news-date" data-i18n="n1_date">April 2025</div>
+          <div class="news-title" data-i18n="n1_title">New IE5 Ultra-Premium Efficiency Motors Launched</div>
+          <div class="news-excerpt" data-i18n="n1_text">Our latest line of IE5-rated synchronous reluctance motors sets a new benchmark in energy efficiency for industrial applications.</div>
+          <a href="#" class="news-more" data-i18n="read_more">Read More ›</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img n2"></div>
+        <div class="news-body">
+          <div class="news-date" data-i18n="n2_date">March 2025</div>
+          <div class="news-title" data-i18n="n2_title">Bonfiglioli Expands Production in India</div>
+          <div class="news-excerpt" data-i18n="n2_text">A major capacity expansion at our Chennai facility strengthens our ability to serve the fast-growing Asian market with locally produced solutions.</div>
+          <a href="#" class="news-more" data-i18n="read_more">Read More ›</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img n3"></div>
+        <div class="news-body">
+          <div class="news-date" data-i18n="n3_date">February 2025</div>
+          <div class="news-title" data-i18n="n3_title">IoTwins Platform Wins Industry 4.0 Award</div>
+          <div class="news-excerpt" data-i18n="n3_text">Our IoTwins digital monitoring platform has been recognised with a prestigious Industry 4.0 innovation award at the Hannover Messe fair.</div>
+          <a href="#" class="news-more" data-i18n="read_more">Read More ›</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE -->
+<section class="people-section" id="people">
+  <div class="people-bg"></div>
+  <div class="people-overlay"></div>
+  <div class="people-content">
+    <h2 data-i18n="people_title">Our People Make the Difference</h2>
+    <p data-i18n="people_text">Behind every drive solution is a team of dedicated engineers, innovators, and specialists committed to excellence. Our global family of over 5,000 professionals brings energy and passion to every challenge.</p>
+    <a href="#" class="btn-white" data-i18n="people_cta">Join Our Team</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-text">Bonfiglio<span>li</span></div>
+      <p data-i18n="footer_desc">A global leader in power transmission and control, delivering integrated drive solutions for industry since 1956.</p>
+      <address>
+        Bonfiglioli S.p.A.<br>
+        Via Cav. Clementino Bonfiglioli 1<br>
+        40012 Calderara di Reno (BO) — Italy
+      </address>
+      <div class="footer-social">
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">▶</a>
+        <a href="#" class="social-btn">📷</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fc1_title">Company</h4>
+      <a href="#" data-i18n="c1">About Us</a>
+      <a href="#" data-i18n="c2">Excellence</a>
+      <a href="#" data-i18n="c3">Financial Highlights</a>
+      <a href="#" data-i18n="c4">News / Media / Events</a>
+      <a href="#" data-i18n="c5">Contacts</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fc2_title">Legal</h4>
+      <a href="#" data-i18n="f1">Contact Us</a>
+      <a href="#" data-i18n="f2">Work with Us</a>
+      <a href="#" data-i18n="f3">Whistleblowing</a>
+      <a href="#" data-i18n="f4">Become a Supplier</a>
+      <a href="#" data-i18n="f5">Accessibility</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fc3_title">Compliance</h4>
+      <a href="#" data-i18n="g1">Code of Ethics</a>
+      <a href="#" data-i18n="g2">Cookie Policy</a>
+      <a href="#" data-i18n="g3">Privacy Policy</a>
+      <a href="#" data-i18n="g4">Sales Conditions</a>
+      <a href="#" data-i18n="g5">Purchase Conditions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Bonfiglioli S.p.A. — <span data-i18n="rights">All rights reserved</span></span>
+    <span>P.IVA IT00548531203 | REA BO–230754</span>
+  </div>
+</footer>
+
+<script>
+// ── TRANSLATIONS ──
+const T = {
+  en: {
+    contact:"Contact Us", region:"International ▾", shop:"Shop",
+    nav_markets:"Markets & Applications", nav_products:"Products & Solutions",
+    nav_company:"Company", nav_people:"People", nav_sustain:"Sustainability",
+    m_agri:"Agriculture & Forestry", m_biogas:"Biogas", m_const:"Construction",
+    m_emob:"E-mobility", m_food:"Food & Beverage", m_intra:"Intralogistics",
+    m_log:"Logistics", m_marine:"Marine & Offshore", m_metal:"Metalworking",
+    m_mining:"Mining", m_pack:"Packaging", m_recycle:"Recycling",
+    m_textile:"Textile", m_waste:"Wastewater Treatment", m_wind:"Wind", m_wood:"Woodworking",
+    p1:"Industrial Gearmotors", p2:"Electric Motors", p3:"Travel Drives",
+    p4:"Transit Mixer Drives", p5:"Heavy-Duty Geared Products",
+    p6:"Inverters & Servo Drives", p7:"Slew Drives",
+    p8:"Precision Planetary Gearboxes", p9:"Winch Drives", p10:"Specific Geared Units",
+    c1:"About Us", c2:"Excellence", c3:"Financial Highlights",
+    c4:"News / Media / Events", c5:"Contacts",
+    h1_tag:"Certification", h1_title:"Caterpillar Supplier Excellence Certification",
+    h1_sub:"Bonfiglioli achieves the highest standard of quality recognition from one of the world's leading manufacturers.",
+    h2_tag:"Innovation", h2_title:"IoTwins — Connected Power Transmission",
+    h2_sub:"Real-time monitoring and predictive maintenance for maximum uptime and productivity across all your installations.",
+    h3_tag:"Sustainability", h3_title:"Driving a Greener Future Together",
+    h3_sub:"Our commitment to sustainable engineering enables cleaner, more efficient solutions for every industry we serve.",
+    h4_tag:"Award", h4_title:"EcoVadis Sustainability Rating 2025",
+    h4_sub:"Recognised for outstanding environmental, social and ethical performance by one of the world's most trusted sustainability rating platforms.",
+    h5_tag:"Innovation", h5_title:"70 Years of Engineering Excellence",
+    h5_sub:"We have secured sales authorization for products from the Italian brand Bonfiglioli; for the time being, we may be the sole authorized distributor in the Central Asian region. Our team will be focusing on the commercial opportunities associated with this product. This product is utilized in a wide variety of mechanisms requiring speed reduction — such as mining machinery, hoisting and conveying equipment, and crushing and grinding machinery.",
+    discover:"Discover More",
+    events_title:"Next Events", events_sub:"Meet us at the world's leading industry exhibitions and conferences.",
+    e1_date:"May 12–16, 2025", e2_date:"May 20–22, 2025", e3_date:"Jun 3–5, 2025",
+    learn_more:"Learn More ›",
+    markets_title:"Our Markets", markets_sub:"Powering industries across the globe with reliable, innovative drive technology.",
+    products_title:"Products & Solutions", products_sub:"Comprehensive drive solutions engineered for performance, reliability, and efficiency.",
+    stats_title:"We Are a Global Company",
+    s1:"Employees Worldwide", s2:"Commercial Sites", s3:"Production Sites",
+    s4:"Distributors", s5:"Countries Served",
+    news_title:"Latest News", news_sub:"Stay up to date with the latest developments, product launches, and company milestones.",
+    n1_date:"April 2025", n1_title:"New IE5 Ultra-Premium Efficiency Motors Launched",
+    n1_text:"Our latest line of IE5-rated synchronous reluctance motors sets a new benchmark in energy efficiency for industrial applications.",
+    n2_date:"March 2025", n2_title:"Bonfiglioli Expands Production in India",
+    n2_text:"A major capacity expansion at our Chennai facility strengthens our ability to serve the fast-growing Asian market with locally produced solutions.",
+    n3_date:"February 2025", n3_title:"IoTwins Platform Wins Industry 4.0 Award",
+    n3_text:"Our IoTwins digital monitoring platform has been recognised with a prestigious Industry 4.0 innovation award at the Hannover Messe fair.",
+    read_more:"Read More ›",
+    people_title:"Our People Make the Difference",
+    people_text:"Behind every drive solution is a team of dedicated engineers, innovators, and specialists committed to excellence. Our global family of over 5,000 professionals brings energy and passion to every challenge.",
+    people_cta:"Join Our Team",
+    footer_desc:"A global leader in power transmission and control, delivering integrated drive solutions for industry since 1956.",
+    fc1_title:"Company", fc2_title:"Legal", fc3_title:"Compliance",
+    f1:"Contact Us", f2:"Work with Us", f3:"Whistleblowing",
+    f4:"Become a Supplier", f5:"Accessibility",
+    g1:"Code of Ethics", g2:"Cookie Policy", g3:"Privacy Policy",
+    g4:"Sales Conditions", g5:"Purchase Conditions",
+    rights:"All rights reserved"
+  },
+  ru: {
+    contact:"Связаться с нами", region:"Международный ▾", shop:"Магазин",
+    nav_markets:"Рынки и применения", nav_products:"Продукты и решения",
+    nav_company:"Компания", nav_people:"Персонал", nav_sustain:"Устойчивое развитие",
+    m_agri:"Сельское хозяйство и лесоводство", m_biogas:"Биогаз", m_const:"Строительство",
+    m_emob:"Электромобильность", m_food:"Пищевая промышленность", m_intra:"Внутренняя логистика",
+    m_log:"Логистика", m_marine:"Морская и офшорная", m_metal:"Металлообработка",
+    m_mining:"Горнодобывающая", m_pack:"Упаковка", m_recycle:"Переработка",
+    m_textile:"Текстиль", m_waste:"Очистка сточных вод", m_wind:"Ветроэнергетика", m_wood:"Деревообработка",
+    p1:"Промышленные мотор-редукторы", p2:"Электродвигатели", p3:"Приводы передвижения",
+    p4:"Приводы бетономешалок", p5:"Тяжёлые промышленные редукторы",
+    p6:"Инверторы и сервоприводы", p7:"Поворотные приводы",
+    p8:"Прецизионные планетарные редукторы", p9:"Лебёдочные приводы", p10:"Специальные редукторы",
+    c1:"О компании", c2:"Превосходство", c3:"Финансовые показатели",
+    c4:"Новости / Медиа / Мероприятия", c5:"Контакты",
+    h1_tag:"Сертификация", h1_title:"Сертификат поставщика Caterpillar «Превосходство»",
+    h1_sub:"Bonfiglioli получает высшую степень признания качества от одного из ведущих производителей мира.",
+    h2_tag:"Инновации", h2_title:"IoTwins — Подключённая передача мощности",
+    h2_sub:"Мониторинг в реальном времени и прогнозное обслуживание для максимальной производительности всех ваших установок.",
+    h3_tag:"Устойчивое развитие", h3_title:"Вместе строим более зелёное будущее",
+    h3_sub:"Наша приверженность устойчивой инженерии обеспечивает более чистые и эффективные решения для каждой отрасли.",
+    h4_tag:"Награда", h4_title:"Рейтинг устойчивости EcoVadis 2025",
+    h4_sub:"Признаны за выдающиеся экологические, социальные и этические показатели одной из самых авторитетных платформ оценки устойчивости в мире.",
+    h5_tag:"Инновации", h5_title:"70 лет инженерного совершенства",
+    h5_sub:"Мы получили авторизацию на продажу продукции итальянского бренда Bonfiglioli; на данный момент мы являемся единственным авторизованным дистрибьютором в регионе Центральной Азии. Наша команда сосредоточена на коммерческих возможностях, связанных с данной продукцией. Продукт применяется в широком спектре механизмов, требующих снижения скорости — горнодобывающее оборудование, подъёмно-транспортные машины, дробильно-размольное оборудование.",
+    discover:"Узнать больше",
+    events_title:"Предстоящие мероприятия", events_sub:"Встречайте нас на ведущих промышленных выставках и конференциях мира.",
+    e1_date:"12–16 мая 2025", e2_date:"20–22 мая 2025", e3_date:"3–5 июня 2025",
+    learn_more:"Подробнее ›",
+    markets_title:"Наши рынки", markets_sub:"Обеспечиваем энергией промышленность по всему миру с надёжными инновационными приводными технологиями.",
+    products_title:"Продукты и решения", products_sub:"Комплексные приводные решения, разработанные для производительности, надёжности и эффективности.",
+    stats_title:"Мы — глобальная компания",
+    s1:"Сотрудников по всему миру", s2:"Коммерческих площадок", s3:"Производственных площадок",
+    s4:"Дистрибьюторов", s5:"Обслуживаемых стран",
+    news_title:"Последние новости", news_sub:"Будьте в курсе последних разработок, запусков продуктов и достижений компании.",
+    n1_date:"Апрель 2025", n1_title:"Запущена новая линейка двигателей IE5 ультравысокой эффективности",
+    n1_text:"Наша новейшая линейка синхронных реактивных двигателей с рейтингом IE5 устанавливает новый эталон энергоэффективности для промышленных применений.",
+    n2_date:"Март 2025", n2_title:"Bonfiglioli расширяет производство в Индии",
+    n2_text:"Крупное расширение мощностей на нашем заводе в Ченнаи укрепляет нашу способность обслуживать быстро развивающийся азиатский рынок.",
+    n3_date:"Февраль 2025", n3_title:"Платформа IoTwins получила премию Industry 4.0",
+    n3_text:"Наша цифровая платформа мониторинга IoTwins была отмечена престижной наградой в области инноваций Industry 4.0 на выставке Hannover Messe.",
+    read_more:"Читать далее ›",
+    people_title:"Наши люди — наше главное преимущество",
+    people_text:"За каждым приводным решением стоит команда преданных инженеров, новаторов и специалистов, приверженных совершенству. Наша глобальная семья из более чем 5 000 профессионалов вкладывает энергию и страсть в каждую задачу.",
+    people_cta:"Присоединиться к команде",
+    footer_desc:"Мировой лидер в области передачи и управления мощностью, поставляющий интегрированные приводные решения для промышленности с 1956 года.",
+    fc1_title:"Компания", fc2_title:"Правовые вопросы", fc3_title:"Соответствие требованиям",
+    f1:"Связаться с нами", f2:"Работа у нас", f3:"Сообщить о нарушении",
+    f4:"Стать поставщиком", f5:"Доступность",
+    g1:"Кодекс этики", g2:"Политика Cookie", g3:"Политика конфиденциальности",
+    g4:"Условия продажи", g5:"Условия закупки",
+    rights:"Все права защищены"
+  },
+  zh: {
+    contact:"联系我们", region:"国际 ▾", shop:"商店",
+    nav_markets:"市场与应用", nav_products:"产品与解决方案",
+    nav_company:"公司", nav_people:"人才", nav_sustain:"可持续发展",
+    m_agri:"农业与林业", m_biogas:"沼气", m_const:"建筑",
+    m_emob:"电动出行", m_food:"食品与饮料", m_intra:"内部物流",
+    m_log:"物流", m_marine:"海洋与离岸", m_metal:"金属加工",
+    m_mining:"采矿", m_pack:"包装", m_recycle:"回收",
+    m_textile:"纺织", m_waste:"污水处理", m_wind:"风能", m_wood:"木工",
+    p1:"工业齿轮电机", p2:"电动机", p3:"行走驱动",
+    p4:"搅拌车驱动", p5:"重型工业齿轮产品",
+    p6:"变频器与伺服驱动", p7:"回转驱动",
+    p8:"精密行星齿轮箱", p9:"绞车驱动", p10:"特殊齿轮装置",
+    c1:"关于我们", c2:"卓越品质", c3:"财务亮点",
+    c4:"新闻 / 媒体 / 活动", c5:"联系方式",
+    h1_tag:"认证", h1_title:"卡特彼勒供应商卓越认证",
+    h1_sub:"博尼法利奥利荣获全球领先制造商之一的最高质量认可标准。",
+    h2_tag:"创新", h2_title:"IoTwins — 互联动力传动",
+    h2_sub:"实时监控与预测性维护，为您所有装置的最大正常运行时间和生产效率提供保障。",
+    h3_tag:"可持续发展", h3_title:"携手共创更绿色的未来",
+    h3_sub:"我们对可持续工程的承诺，为我们服务的每个行业带来更清洁、更高效的解决方案。",
+    h4_tag:"奖项", h4_title:"2025年EcoVadis可持续发展评级",
+    h4_sub:"凭借卓越的环境、社会和道德绩效，荣获全球最受信赖的可持续发展评级平台之一的认可。",
+    h5_tag:"创新", h5_title:"70年卓越工程历程",
+    h5_sub:"我们已获得意大利品牌博尼法利奥利产品的销售授权；目前我们可能是中亚地区唯一的授权经销商。我们的团队将专注于该产品相关的商业机遇。该产品广泛应用于各类需要减速的机械设备中——如矿山机械、起重运输设备以及破碎研磨机械。",
+    discover:"了解更多",
+    events_title:"即将举办的活动", events_sub:"在全球领先的工业展览会和会议上与我们相遇。",
+    e1_date:"2025年5月12–16日", e2_date:"2025年5月20–22日", e3_date:"2025年6月3–5日",
+    learn_more:"了解更多 ›",
+    markets_title:"我们的市场", markets_sub:"以可靠创新的驱动技术为全球工业提供动力。",
+    products_title:"产品与解决方案", products_sub:"专为性能、可靠性和效率而设计的综合驱动解决方案。",
+    stats_title:"我们是一家全球性公司",
+    s1:"全球员工", s2:"商业站点", s3:"生产基地",
+    s4:"分销商", s5:"服务国家",
+    news_title:"最新资讯", news_sub:"了解最新动态、产品发布和公司里程碑。",
+    n1_date:"2025年4月", n1_title:"全新IE5超高效电机系列发布",
+    n1_text:"我们最新的IE5级同步磁阻电机系列为工业应用的能源效率设立了新标杆。",
+    n2_date:"2025年3月", n2_title:"博尼法利奥利在印度扩大生产",
+    n2_text:"我们在金奈工厂的大规模产能扩张增强了我们为快速增长的亚洲市场提供本地生产解决方案的能力。",
+    n3_date:"2025年2月", n3_title:"IoTwins平台荣获工业4.0大奖",
+    n3_text:"我们的IoTwins数字监控平台在汉诺威工业博览会上荣获了享有盛誉的工业4.0创新大奖。",
+    read_more:"阅读更多 ›",
+    people_title:"我们的人才创造差异",
+    people_text:"每一个驱动解决方案背后，都有一支致力于卓越的工程师、创新者和专家团队。我们拥有5,000多名专业人员的全球大家庭，以满腔热情迎接每一项挑战。",
+    people_cta:"加入我们的团队",
+    footer_desc:"全球动力传动与控制领域的领导者，自1956年以来一直为工业提供集成驱动解决方案。",
+    fc1_title:"公司", fc2_title:"法律", fc3_title:"合规",
+    f1:"联系我们", f2:"加入我们", f3:"举报渠道",
+    f4:"成为供应商", f5:"无障碍声明",
+    g1:"集团道德准则", g2:"Cookie政策", g3:"隐私政策",
+    g4:"销售条款", g5:"采购条款",
+    rights:"版权所有"
+  }
+};
+
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  // toggle ZH font class on body
+  document.body.classList.toggle('zh', lang === 'zh');
+  const data = T[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (data[key] !== undefined) el.innerHTML = data[key];
+  });
+  // update active button
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.textContent.trim() === {en:'EN',ru:'RU',zh:'中文'}[lang]) btn.classList.add('active');
+  });
+}
+
+// ── HERO SLIDER ──
+let slideIndex = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.hero-dot');
+
+function showSlide(n) {
+  slides.forEach(s => s.classList.remove('active'));
+  dots.forEach(d => d.classList.remove('active'));
+  slideIndex = (n + slides.length) % slides.length;
+  slides[slideIndex].classList.add('active');
+  dots[slideIndex].classList.add('active');
+}
+
+function goSlide(n) { showSlide(n); }
+function nextSlide() { showSlide(slideIndex + 1); }
+function prevSlide() { showSlide(slideIndex - 1); }
+
+// Auto-advance
+let sliderTimer = setInterval(nextSlide, 5000);
+document.getElementById('heroSlider').addEventListener('mouseenter', () => clearInterval(sliderTimer));
+document.getElementById('heroSlider').addEventListener('mouseleave', () => { sliderTimer = setInterval(nextSlide, 5000); });
+
+// Init
+showSlide(0);
+</script>
+</body>
+</html>
